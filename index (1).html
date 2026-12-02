@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phishing URL Detector</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Phishing URL Detector</h1>
+    <p>A machine learning model (logistic regression) trained on 450,000 real URLs.</p>
+  </header>
+
+  <main>
+    <div class="box">
+      <input id="url" type="text" placeholder="Paste a URL, e.g. http://secure-login-verify.xyz/account" autocomplete="off">
+      <button id="check">Check URL</button>
+      <div class="examples">
+        Try:
+        <a href="#" data-u="https://www.wikipedia.org/wiki/Machine_learning">safe link</a> |
+        <a href="#" data-u="http://secure-login-verify.xyz/account">scam link</a> |
+        <a href="#" data-u="http://192.168.4.12/update/password">IP link</a>
+      </div>
+    </div>
+
+    <div id="result" class="box hidden">
+      <h2 id="verdict"></h2>
+      <p id="prob"></p>
+      <div class="meter"><div id="bar"></div></div>
+      <h3>Why? (what the model noticed)</h3>
+      <ul id="reasons"></ul>
+    </div>
+
+    <div class="box small" id="model-info"></div>
+  </main>
+
+  <section class="notes">
+    <h2>How it works</h2>
+    <ol>
+      <li>The model was trained offline (<code>train.py</code>) on a real labelled dataset of about 450,000 URLs (legitimate vs phishing), split 80% train / 20% test.</li>
+      <li>Each URL is turned into numbers: length, dots, hyphens, digits, "@" symbol, IP address, HTTPS, risky words like <code>login</code>, risky endings like <code>.xyz</code>, and the words used in the domain and path.</li>
+      <li>Logistic regression turns those numbers into a probability of phishing between 0 and 1. The page runs the learned weights (<code>model.js</code>) directly in your browser.</li>
+    </ol>
+    <p><b>Note:</b> this is an educational project. It can still make mistakes, for example on legitimate sign-in pages with long paths. Never rely on it for real security.</p>
+  </section>
+
+  <script src="model.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
